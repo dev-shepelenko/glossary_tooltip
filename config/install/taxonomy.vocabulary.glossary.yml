@@ -1,9 +1,0 @@
-langcode: en
-vid: glossary
-name: Glossary
-description: Terms highlighted in content with a tooltip showing their description.
-
-dependencies:
-  enforced:
-    module:
-      - glossary_tooltip

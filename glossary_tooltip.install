@@ -1,0 +1,27 @@
+<?php
+
+use Drupal\taxonomy\Entity\Vocabulary;
+
+/**
+ * Implements hook_install().
+ */
+function glossary_tooltip_install(bool $is_syncing): void {
+  if (
+    $is_syncing ||
+    Vocabulary::load('glossary')
+  ) {
+    return;
+  }
+
+  Vocabulary::create([
+    'langcode' => 'en',
+    'vid' => 'glossary',
+    'name' => 'Glossary',
+    'description' => 'Terms highlighted in content with a tooltip showing their description.',
+    'dependencies' => [
+      'enforced' => [
+        'module' => ['glossary_tooltip'],
+      ],
+    ],
+  ])->save();
+}
