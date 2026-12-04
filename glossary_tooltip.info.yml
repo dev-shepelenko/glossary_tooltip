@@ -1,0 +1,6 @@
+name: Glossary Tooltip
+description: The words that match / are identical to the items in the glossary vocabulary are highlighted.
+package: Custom
+
+type: module
+core_version_requirement: ^11
