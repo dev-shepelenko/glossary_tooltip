@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * @file
+ * Install function for the Glossary Tooltip module.
+ */
+
 use Drupal\taxonomy\Entity\Vocabulary;
 
 /**

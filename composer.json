@@ -1,0 +1,14 @@
+{
+    "name": "dev-shepelenko/glossary_tooltip",
+    "description": "The words that match / are identical to the items in the glossary vocabulary are highlighted.",
+    "type": "drupal-custom-module",
+    "authors": [
+        {
+            "name": "Dmytro Shepelenko",
+            "email": "dev.shepelenko@gmail.com"
+        }
+    ],
+    "require": {
+        "drupal/jquery_ui_tooltip": "^2.1"
+    }
+}
