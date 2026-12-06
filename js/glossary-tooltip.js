@@ -18,7 +18,7 @@
           while (walker.nextNode()) {
             const node = walker.currentNode;
 
-            if ($(node.parentElement).closest('a, .glossary-tooltip-term').length === 0) {
+            if ($(node.parentElement).closest('a, .glossary-term').length === 0) {
               textNodes.push(node);
             }
           }
