@@ -4,6 +4,8 @@ The words that match / are identical to the items in the glossary vocabulary are
 
 Matching uses default language term names; multilingual support is out of scope.
 
+Terms are matched as whole words in any language that separates words with spaces, such as English, Ukrainian or German, but languages that don't use spaces, such as Chinese, Japanese or Thai, aren't supported.
+
 For a full description of the module, visit the
 [project page](https://github.com/dev-shepelenko/glossary_tooltip).
 
