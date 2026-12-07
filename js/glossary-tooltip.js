@@ -8,6 +8,8 @@
       });
 
       once('glossary-tooltip', '.js-glossary-tooltip-content-field', context).forEach(function (element) {
+        const $element = $(element);
+
         terms.forEach(function ([tid, term]) {
           const termName = RegExp.escape(term.name);
           const regExp = new RegExp('(?<![\\p{L}\\p{N}])(' + termName + ')(?![\\p{L}\\p{N}])', 'iu');
@@ -41,58 +43,42 @@
           });
         });
 
-        $(element).tooltip({
+        $element.tooltip({
           classes: {
             'ui-tooltip': 'glossary-tooltip',
           },
           items: '.glossary-term',
           content: function () {
             const tid = $(this).attr('data-glossary-term-tid');
-            const container = document.createElement('div');
+            const term = settings.glossaryTooltip.glossaryTerms[tid];
+            const description = $('<div class="glossary-tooltip-description"></div>').html(term.description);
+            const readMore = $('<div class="glossary-tooltip-read-more"></div>').html($('<a target="_blank"></a>').attr('href', term.url).text(Drupal.t('Read more')));
 
-            container.innerHTML = settings.glossaryTooltip.glossaryTerms[tid].description;
-
-            const treeWalker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
-            let remainingLength = 100;
-            let lastNode = null;
-
-            while (treeWalker.nextNode()) {
-              if (treeWalker.currentNode.textContent.length <= remainingLength) {
-                remainingLength -= treeWalker.currentNode.textContent.length;
-
-                continue;
-              }
-
-              treeWalker.currentNode.textContent = treeWalker.currentNode.textContent.slice(0, remainingLength);
-
-              const lastSpace = treeWalker.currentNode.textContent.search(/\s\S*$/u);
-
-              if (lastSpace > 0) {
-                treeWalker.currentNode.textContent = treeWalker.currentNode.textContent.slice(0, lastSpace);
-              }
-
-              treeWalker.currentNode.textContent += '...';
-              lastNode = treeWalker.currentNode;
-
-              break;
-            }
-
-            if (lastNode) {
-              let currentNode = lastNode;
-
-              while (currentNode !== container) {
-                while (currentNode.nextSibling) {
-                  currentNode.nextSibling.remove();
-                }
-
-                currentNode = currentNode.parentNode;
-              }
-            }
-
-            return container.innerHTML;
+            return $('<div></div>').append(description).append(readMore).html();
           },
+        }).off('mouseover focusin');
+
+        $element.on('click focusin', '.glossary-term', function () {
+          closeGlossaryTooltips(this);
+          $element.tooltip('open', { type: 'click', target: this });
+        });
+      });
+
+      once('glossary-tooltip-close', 'html', context).forEach(function () {
+        $(document).on('click focusin', function (event) {
+          if ($(event.target).closest('.glossary-term, .glossary-tooltip').length) {
+            return;
+          }
+
+          closeGlossaryTooltips();
         });
       });
     },
   };
+
+  function closeGlossaryTooltips(currentTooltip) {
+    $('.glossary-term[aria-describedby]').not(currentTooltip).each(function () {
+      $(this).closest('.js-glossary-tooltip-content-field').tooltip('close', { currentTarget: this });
+    });
+  }
 })(jQuery, Drupal, once);

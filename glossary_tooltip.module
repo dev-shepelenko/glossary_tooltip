@@ -29,6 +29,7 @@ function glossary_tooltip_preprocess_field(array &$variables): void {
     $glossaryTermsProcessed[$tid] = [
       'name' => $glossaryTerm->getName(),
       'description' => (string) $glossaryTerm->description->processed,
+      'url' => $glossaryTerm->toUrl()->toString(),
     ];
   }
 
