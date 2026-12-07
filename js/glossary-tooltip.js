@@ -56,6 +56,25 @@
 
             return $('<div></div>').append(description).append(readMore).html();
           },
+          position: {
+            using: function (position, feedback) {
+              const $tooltip = $(this);
+
+              $tooltip.css(position);
+              $tooltip.find('.glossary-tooltip-arrow').remove();
+
+              const termCenter = feedback.target.left + feedback.target.width / 2;
+              const arrowLeft = Math.min(
+                Math.max(termCenter - feedback.element.left, 16),
+                feedback.element.width - 16
+              );
+
+              $('<div class="glossary-tooltip-arrow"></div>')
+                .addClass('glossary-tooltip-arrow--' + feedback.vertical)
+                .css('left', arrowLeft)
+                .appendTo($tooltip);
+            },
+          },
           show: null,
           open: function (event, ui) {
             const $term = $('.glossary-term[aria-describedby="' + ui.tooltip.attr('id') + '"]');

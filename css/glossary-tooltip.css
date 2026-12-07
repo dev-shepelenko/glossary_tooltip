@@ -3,17 +3,14 @@
   background-color: #0D79781A;
   border-bottom: 1px solid #0D7978;
   padding: 0.1875rem;
-}
-
-.glossary-term:focus {
-  outline: unset;
+  white-space: nowrap;
 }
 
 .ui-tooltip.glossary-tooltip {
   background-color: #0D7978;
   padding: 1.0625rem 1.75rem 1.0625rem 1.5625rem;
-  box-shadow: 0 0.25rem 0.5rem #00000066;
-  border-radius: 0.5rem;
+  box-shadow: 0 4px 8px #00000066;
+  border-radius: 8px;
   font-family: Roboto, Arial, sans-serif;
   font-size: 0.875rem;
   line-height: 1.25rem;
@@ -32,6 +29,24 @@
   margin-bottom: unset;
 }
 
+.ui-tooltip.glossary-tooltip .glossary-tooltip-arrow {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background-color: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.ui-tooltip.glossary-tooltip .glossary-tooltip-arrow--top {
+  top: -6px;
+  border-top-left-radius: 3px;
+}
+
+.ui-tooltip.glossary-tooltip .glossary-tooltip-arrow--bottom {
+  bottom: -6px;
+  border-bottom-right-radius: 3px;
+}
+
 .glossary-tooltip-description {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -48,10 +63,6 @@
   line-height: 1.14;
   color: #FFFFFF;
   margin-top: 0.5rem;
-}
-
-.glossary-tooltip-read-more a:focus {
-  outline: unset;
 }
 
 .ui-widget-content .glossary-tooltip-read-more a {
