@@ -1,0 +1,9 @@
+glossary_tooltip.settings:
+  type: config_object
+  label: 'Glossary Tooltip Settings'
+  mapping:
+    highlight:
+      type: string
+      label: 'Highlight only the first occurrence of a term or every occurrence'
+      constraints:
+        Choice: [first_occurrence, every_occurrence]

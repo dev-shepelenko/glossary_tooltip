@@ -1,6 +1,7 @@
 (function ($, Drupal, once) {
   Drupal.behaviors.glossaryTooltip = {
     attach: function (context, settings) {
+      const highlightFirstOccurrence = settings.glossaryTooltip.highlight === 'first_occurrence';
       const terms = Object.entries(settings.glossaryTooltip.glossaryTerms);
 
       terms.sort(function (a, b) {
@@ -24,13 +25,25 @@
           }
 
           textNodesToProcess.forEach(function (currentNode) {
-            if (!regExp.test(currentNode.textContent)) {
+            if (
+              !regExp.test(currentNode.textContent) ||
+              (
+                highlightFirstOccurrence &&
+                $('.glossary-term[data-glossary-term-tid="' + tid + '"]').length
+              )
+            ) {
               return;
             }
 
             const nodeParts = currentNode.textContent.split(regExp);
             const newNodes = nodeParts.map(function (nodePart, index) {
-              if (index % 2 === 0) {
+              if (
+                index % 2 === 0 ||
+                (
+                  highlightFirstOccurrence &&
+                  index !== 1
+                )
+              ) {
                 return document.createTextNode(nodePart);
               }
 

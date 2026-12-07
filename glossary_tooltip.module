@@ -19,6 +19,7 @@ function glossary_tooltip_preprocess_field(array &$variables): void {
     return;
   }
 
+  $config = \Drupal::config('glossary_tooltip.settings');
   $glossaryTerms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties([
     'vid' => 'glossary',
     'status' => 1,
@@ -35,6 +36,7 @@ function glossary_tooltip_preprocess_field(array &$variables): void {
 
   $variables['attributes']['class'][] = 'js-glossary-tooltip-content-field';
   $variables['#attached']['library'][] = 'glossary_tooltip/glossary_tooltip';
+  $variables['#attached']['drupalSettings']['glossaryTooltip']['highlight'] = $config->get('highlight');
   $variables['#attached']['drupalSettings']['glossaryTooltip']['glossaryTerms'] = $glossaryTermsProcessed;
-  $variables['#cache']['tags'] = Cache::mergeTags($variables['#cache']['tags'] ?? [], ['taxonomy_term_list:glossary']);
+  $variables['#cache']['tags'] = Cache::mergeTags($variables['#cache']['tags'] ?? [], $config->getCacheTags(), ['taxonomy_term_list:glossary']);
 }
