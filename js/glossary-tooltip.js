@@ -56,6 +56,22 @@
 
             return $('<div></div>').append(description).append(readMore).html();
           },
+          show: null,
+          open: function (event, ui) {
+            const $term = $('.glossary-term[aria-describedby="' + ui.tooltip.attr('id') + '"]');
+            const description = ui.tooltip.find('.glossary-tooltip-description')[0];
+
+            if (description.scrollHeight > description.clientHeight) {
+              ui.tooltip.find('.glossary-tooltip-read-more').show();
+              ui.tooltip.position({ ...$element.tooltip('option', 'position'), of: $term });
+            }
+
+            const tooltipPositionTop = ui.tooltip.position().top;
+            const tooltipPositionTopShift = ui.tooltip.offset().top < $term.offset().top ? 10 : -10;
+
+            ui.tooltip.css({ top: tooltipPositionTop + tooltipPositionTopShift })
+              .animate({ top: tooltipPositionTop }, 'fast');
+          },
         }).off('mouseover focusin');
 
         $element.on('click focusin', '.glossary-term', function () {

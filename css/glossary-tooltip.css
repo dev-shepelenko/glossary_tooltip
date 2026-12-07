@@ -41,6 +41,7 @@
 }
 
 .glossary-tooltip-read-more {
+  display: none;
   font-family: 'Roboto Slab', Georgia, serif;
   font-weight: 500;
   font-size: 0.875rem;
