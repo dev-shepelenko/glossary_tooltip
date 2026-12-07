@@ -17,6 +17,7 @@ To submit bug reports and feature suggestions, or to track changes, visit the
 
 - Requirements
 - Installation
+- Configuration
 - Maintainers
 
 
@@ -38,6 +39,13 @@ composer require dev-shepelenko/glossary_tooltip:dev-main
 Then install as you would normally install a Drupal module. For further
 information, see
 [Installing Drupal Modules](https://www.drupal.org/docs/extending-drupal/installing-modules#s-step-2-install-the-module).
+
+
+## Configuration
+
+1. Go to Administration » Configuration » Content authoring » Glossary Tooltip (`/admin/config/content/glossary-tooltip`)
+2. Choose to highlight only the first occurrence of a term or every occurrence
+3. Save configuration
 
 
 ## Maintainers
