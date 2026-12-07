@@ -1,0 +1,29 @@
+.glossary-term {
+  cursor: pointer;
+  background-color: #0D79781A;
+  border-bottom: 1px solid #0D7978;
+  padding: 0.1875rem;
+}
+
+.ui-tooltip.glossary-tooltip {
+  background-color: #0D7978;
+  padding: 1.0625rem 1.75rem 1.0625rem 1.5625rem;
+  box-shadow: 0 0.25rem 0.5rem #00000066;
+  border-radius: 0.5rem;
+  font-family: 'Roboto', Arial, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #FFFFFF;
+}
+
+.ui-widget.ui-widget-content.glossary-tooltip {
+  border: unset;
+}
+
+.ui-tooltip.glossary-tooltip .ui-tooltip-content :first-child {
+  margin-top: unset;
+}
+
+.ui-tooltip.glossary-tooltip .ui-tooltip-content :last-child {
+  margin-bottom: unset;
+}
